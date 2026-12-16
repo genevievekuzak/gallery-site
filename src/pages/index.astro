@@ -1,11 +1,75 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import { sanityClient } from "sanity:client";
+import { urlForImage } from "../sanity/lib/url-for-image";
+import '../styles/global.css';
+// const posts = await sanityClient.fetch(`*[_type == "post"]`);
+const post = await sanityClient.fetch(`*[_type == "post"]
+| order(_createdAt desc)[0]
+{
+  ...,
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+  "artists": artists[]->{
+    name
+    }
+  }`);
+
+// Check your terminal output (not the browser console)
+
+// type Post = {
+// 	title: string,
+// 	slug: { current: string },
+// 	mainImage: {
+// 		_type: 'image',
+// 		asset: {
+// 			_ref: string,
+// 			_type: string
+// 		}
+// 	},
+//     openingDate: Date
+// }
+
+//console.log("Sanity Data:", JSON.stringify(posts, null, 2));
+
+const email = "mercyconference2026@gmail.com";
+// const subject = "Please add me to the newsletter"
 ---
 
 <Layout>
-	<Welcome />
+    <main>
+        <h2>Upcoming</h2>
+            <img class="blog-image" src={`${urlForImage(post?.mainImage?.asset).format('webp').url()}`} alt="Blog image" />
+        <a href={`exhibits/${post.slug.current}`}> <h3 class="blog-title black-text">{post.title}</h3>
+            {Array.isArray(post?.artists) && post.artists.map((item: any) => (<h3 class="black-text">{item.name}</h3>))}
+        <h3 class="black-text">Opening date: {post.openingDate}</h3>      
+        <h3 class="black-text">Please email us at {email} for the location</h3></a>
+    </main>
 </Layout>
+
+<style>
+
+
+    h1 {
+        padding: 2rem;
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+    }
+
+   a {
+    color: inherit;
+    text-decoration: none;
+   }
+
+    main {
+        width: 100%;
+        padding: 2rem;
+    }
+
+    img {
+        max-width: 250px;
+    }
+
+</style>

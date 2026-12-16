@@ -1,0 +1,25 @@
+@font-face {
+    font-family: 'BIZUDMincho';
+    src: url('/fonts/Shippori_Antique_B1/ShipporiAntiqueB1-Regular.ttf');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+    font-family: 'BIZUDMincho';
+    color: red;
+    overflow-x: hidden;
+}
+
+.black-text {
+    color: black !important;
+}
+
+.post-img {
+    padding: 2rem;
+}
+

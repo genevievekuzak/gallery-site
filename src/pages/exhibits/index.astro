@@ -1,0 +1,64 @@
+---
+import Layout  from "../../layouts/Layout.astro";
+import { sanityClient } from "sanity:client";
+import { urlForImage } from "../../sanity/lib/url-for-image";
+import '../../styles/global.css';
+
+const posts = await sanityClient.fetch(`*[_type == "post"]  | order(_createdAt desc) [1..-1]`);
+
+type Post = {
+	title: string,
+	slug: { current: string },
+	mainImage: {
+		_type: 'image',
+		asset: {
+			_ref: string,
+			_type: string
+		}
+	},
+    openingDate: Date
+}
+---
+
+<Layout>
+
+
+        <main class="past-shows-body">
+            <h1 class="main-title">Past Shows</h1>          
+                {posts.map((post: Post) => (
+			    <a class="blog-post" href={`exhibits/${post.slug.current}`}>
+	                <h3 class="blog-title">{post.title}</h3>
+			    </a>))}    
+        </main>
+
+   					 
+
+</Layout>
+
+<style>
+
+    
+    .main-title {
+        text-decoration: underline;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        padding: 0.2em;
+        margin: 0;
+    }
+
+    .blog-title {
+        margin: 0;
+    }
+
+    .past-shows-body {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+    }
+
+
+</style>
+

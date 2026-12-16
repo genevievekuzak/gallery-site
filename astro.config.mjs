@@ -1,5 +1,21 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
-
+import sanity from '@sanity/astro';
+import react from '@astrojs/react';
+import node from '@astrojs/node';  
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  integrations: [
+    sanity({
+    projectId:'m6jvncd2',
+    dataset: 'production',
+    useCdn: false,
+    apiVersion: "2026-11-10",
+    studioBasePath: '/studio',
+    logClientRequests: 'dev',
+  }), 
+  react(),
+],
+  adapter: node({
+    mode: 'standalone'
+  })
+});
