@@ -5,6 +5,7 @@ import node from '@astrojs/node';
 import netlify from '@astrojs/netlify';
 // https://astro.build/config
 export default defineConfig({
+  // trailingSlash: 'always',
   integrations: [
     sanity({
     projectId:'m6jvncd2',
