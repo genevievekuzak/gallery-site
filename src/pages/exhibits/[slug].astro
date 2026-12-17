@@ -5,7 +5,6 @@ import PortableText from "../../components/PortableText.astro";
 import { urlForImage } from "../../sanity/lib/url-for-image";
 import '../../styles/global.css';
 import  Layout  from '../../layouts/Layout.astro';
-import type { NewDocumentOptionsResolver } from 'sanity';
 
 export async function getStaticPaths() {
   const { data: posts } = await queries<SanityDocument[]>({
@@ -95,6 +94,10 @@ const { data: post } = await queries<{
 </Layout>
 
 <style>
+
+  body {
+    overflow: hidden;
+  }
 
   .post {
     display: flex;

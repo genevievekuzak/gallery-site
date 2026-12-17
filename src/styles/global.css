@@ -1,6 +1,6 @@
 @font-face {
-    font-family: 'BIZUDMincho';
-    src: url('/fonts/Shippori_Antique_B1/ShipporiAntiqueB1-Regular.ttf');
+    font-family: 'Times New Roman';
+    src: url('/fonts/times-now-roman/times.ttf');
 }
 
 *,
@@ -10,9 +10,8 @@
 }
 
 body {
-    font-family: 'BIZUDMincho';
+    font-family: 'Times New Roman';
     color: red;
-    overflow-x: hidden;
 }
 
 .black-text {

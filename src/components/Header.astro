@@ -14,9 +14,9 @@ import '../styles/global.css';
     <nav>
         <ul id="primary-navigation"
         data-visible="false" class="primary-navigation">
-            <li><a href="/about">about</a></li>
-            <li><a href="/exhibits">past</a></li>
-            <li><a href="/contact">contact</a></li>
+            <li><a class="nav-link" href="/about">about</a></li>
+            <li><a class="nav-link" href="/exhibits">past</a></li>
+            <li><a class="nav-link" href="/contact">contact</a></li>
         </ul>
     </nav>
 
@@ -59,9 +59,17 @@ header {
     
 }
 
-a {
+a.main-logo {
   color: inherit;
   text-decoration: none;
+  font-size: 1.7rem;
+  font-weight: 600;
+
+}
+
+a.nav-link {
+    text-decoration: none;
+    color: inherit;
 }
 
 .mobile-nav-toggle {
@@ -90,7 +98,7 @@ li {
 
     header {
         align-items: flex-start;
-        padding: 2rem;
+        padding: 2.5rem;
         background-color: transparent;
         height: 4rem;
         z-index: 9999;
@@ -98,10 +106,11 @@ li {
     } 
 
     .main-logo {
-        width: 40px;
+        width: 50%;
     }
 
     nav {
+        position: absolute;
         width: 65vw;
         /* right: 0; */
         transform: translateX(100%);
@@ -129,6 +138,7 @@ li {
         background-color: white;
         border: red 1px solid;
         overflow: hidden;
+        margin: 0;
 
         
         
@@ -158,7 +168,6 @@ li {
         border: none;
         top: 2rem;
         right: 2rem;
-        margin-top: 1rem;
         color: inherit;
         cursor: pointer;
     }

@@ -4,8 +4,10 @@ import { structureTool } from "sanity/structure";
 import { schema } from "./src/sanity/schemaTypes";
 
 export default defineConfig({
-  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
-  dataset: import.meta.env.PUBLIC_SANITY_DATASET,
+  name: 'mercy-conference',
+  title: 'Mercy Conference',
+  projectId: 'm6jvncd2',
+  dataset: 'production',
   plugins: [structureTool()],
   schema,
 });
